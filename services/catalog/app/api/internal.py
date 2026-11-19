@@ -59,6 +59,7 @@ async def seats_of_session(
         session_id=session.id,
         starts_at=session.starts_at,
         event_status=event_status,
+        base_price_uah=session.base_price_uah,
         seats=[InternalSeatOut.model_validate(s) for s in seats],
     )
 

@@ -91,6 +91,7 @@ class InternalSessionSeats(BaseModel):
     session_id: uuid.UUID
     starts_at: datetime
     event_status: str
+    base_price_uah: int
     seats: list[InternalSeatOut]
 
 

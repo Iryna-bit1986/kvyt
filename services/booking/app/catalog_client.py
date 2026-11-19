@@ -21,6 +21,7 @@ class CatalogSession:
     id: uuid.UUID
     starts_at: datetime
     event_status: str
+    base_price_uah: int
     seats: dict[uuid.UUID, CatalogSeat]
 
 
@@ -60,6 +61,7 @@ async def fetch_session_seats(session_id: uuid.UUID, seat_ids: list[uuid.UUID]) 
         id=uuid.UUID(body["session_id"]),
         starts_at=datetime.fromisoformat(body["starts_at"]),
         event_status=body["event_status"],
+        base_price_uah=body["base_price_uah"],
         seats={
             uuid.UUID(s["id"]): CatalogSeat(
                 id=uuid.UUID(s["id"]),

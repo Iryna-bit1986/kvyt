@@ -22,6 +22,7 @@ REGISTRY: dict[str, ScenarioSpec] = {
         ScenarioSpec("nickel", "booking"),
         ScenarioSpec("kyanite", "booking"),
         ScenarioSpec("lapis", "payment"),
+        ScenarioSpec("lazurite", "booking"),
         ScenarioSpec("marble", "catalog"),
         ScenarioSpec("phantom-success", "booking"),
         ScenarioSpec("basalt", "web"),

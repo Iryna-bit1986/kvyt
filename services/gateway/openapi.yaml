@@ -1754,6 +1754,7 @@ components:
           format: uuid
         price_uah:
           type: integer
+          description: Seat price at the time of booking, as in GET /api/v1/sessions/{session_id}/seats
 
     BookingStatus:
       type: string
@@ -1814,4 +1815,4 @@ components:
             $ref: "#/components/schemas/BookingItemOut"
         total_uah:
           type: integer
-          description: Sum of the item prices
+          description: Sum of the item prices (seat prices at the time of booking, as in GET /api/v1/sessions/{session_id}/seats)

@@ -119,11 +119,12 @@ async def create_booking(
         )
         db.add(booking)
         await db.flush()
+        lazurite = scenarios.active("lazurite")
         db.add_all(
             BookingItem(
                 booking_id=booking.id,
                 seat_id=seat_id,
-                price_uah=session.seats[seat_id].price_uah,
+                price_uah=session.base_price_uah if lazurite else session.seats[seat_id].price_uah,
             )
             for seat_id in seat_ids
         )
