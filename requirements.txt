@@ -1,5 +1,0 @@
-pytest
-
-httpx
-
-python-dotenv
