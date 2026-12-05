@@ -87,7 +87,8 @@ def test_purchase_one_seat():
         )
 
         assert r.status_code == 201, r.text
-
+        print("Усі заголовки відповіді:", dict(r.headers))
+        print("Trace ID:", r.headers.get("X-Trace-Id"))
         booking = r.json()
         booking_id = booking["id"]
 
