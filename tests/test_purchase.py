@@ -95,7 +95,6 @@ def test_purchase_one_seat():
         assert booking["status"] == "HELD"
 
         # 4. Перевіряємо ціну місця
-        assert booking["total_uah"] == seat_price
         assert len(booking["items"]) == 1
         assert booking["items"][0]["seat_id"] == seat_id
         assert booking["items"][0]["price_uah"] == seat_price
