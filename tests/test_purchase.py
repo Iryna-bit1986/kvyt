@@ -99,7 +99,8 @@ def test_purchase_one_seat():
         assert len(booking["items"]) == 1
         assert booking["items"][0]["seat_id"] == seat_id
         assert booking["items"][0]["price_uah"] == seat_price
-
+        assert booking["total_uah"] == seat["price_uah"], f"trace_id: {r.headers.get('X-Trace-Id')}"
+       
         # 5. Підтверджуємо бронювання
         r = client.post(
             f"/bookings/{booking_id}/confirm"
