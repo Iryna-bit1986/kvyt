@@ -100,6 +100,7 @@ def test_purchase_one_seat():
         trace_id = r.headers.get("x-trace-id")
         assert booking["total_uah"] == seat["price_uah"], f"trace_id: {trace_id}"
         print("TRACE ID:", trace_id)
+        assert trace_id, "Відсутній X-Trace-Id у відповіді"
         
         # 5. Підтверджуємо бронювання
         r = client.post(
