@@ -2,13 +2,8 @@ import os
 import uuid
 
 import httpx
-from dotenv import load_dotenv
-
-load_dotenv()
-
 PASSWORD = os.getenv("TEST_PASSWORD")
-assert PASSWORD, "Не знайдено TEST_PASSWORD у файлі .env"
-
+assert PASSWORD, "Не задано змінну TEST_PASSWORD"
 BASE_URL = "http://localhost:8080/api/v1"
 
 
