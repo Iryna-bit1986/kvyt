@@ -1,3 +1,12 @@
+import os
+import uuid
+
+import httpx
+PASSWORD = os.getenv("TEST_PASSWORD")
+assert PASSWORD, "Не задано змінну TEST_PASSWORD"
+BASE_URL = "http://localhost:8080/api/v1"
+
+
 def  test_booking_conflict():
     """Другий покупець не може забронювати вже заброньоване місце."""
 
