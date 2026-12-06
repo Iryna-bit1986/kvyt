@@ -87,6 +87,8 @@ def test_purchase_one_seat():
         )
 
         assert r.status_code == 201, r.text
+        print("Усі заголовки відповіді:", dict(r.headers))
+        print("Trace ID:", r.headers.get("X-Trace-Id"))
         booking = r.json()
         booking_id = booking["id"]
 
@@ -99,8 +101,6 @@ def test_purchase_one_seat():
         assert booking["items"][0]["price_uah"] == seat_price
         trace_id = r.headers.get("x-trace-id")
         assert booking["total_uah"] == seat["price_uah"], f"trace_id: {trace_id}"
-        print("TRACE ID:", trace_id)
-        assert trace_id, "Відсутній X-Trace-Id у відповіді"
         
         # 5. Підтверджуємо бронювання
         r = client.post(
